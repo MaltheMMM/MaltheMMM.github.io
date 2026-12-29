@@ -337,3 +337,29 @@ body{line-height:1.48}
   .home-index-item{min-height:72px;padding-right:11px;margin-right:11px}
   .index-title{font-size:20px}
 }
+
+
+/* Consistent year-to-title alignment across all archive pages */
+.item:has(> .date),
+.portfolio-item:has(> .date) {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  column-gap: 30px;
+  align-items: start;
+}
+.item:has(> .date) > .date,
+.portfolio-item:has(> .date) > .date {
+  margin: 0;
+  padding-top: 5px;
+}
+@media (max-width: 600px) {
+  .item:has(> .date),
+  .portfolio-item:has(> .date) {
+    display: block;
+  }
+  .item:has(> .date) > .date,
+  .portfolio-item:has(> .date) > .date {
+    margin: 0 0 4px;
+    padding-top: 0;
+  }
+}
